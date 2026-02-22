@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CampusConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+
+    
+
+
+
+
+
+    <header class="header">
+        
+    <div class="header-right">
+    <span class="notification-icon" title="Notifications">
+        <i data-lucide="bell"></i>
+    </span>
+    <span class="profile-icon" id="profileIcon" title="Profile">
+        <i data-lucide="user"></i>
+    </span>
+    <!-- NEW: View Users Button -->
+    <button class="view-users-btn" id="viewUsersBtn" title="View All Users" style="display: none;">
+        <i data-lucide="users"></i> Users
+    </button>
+    <button class="reset-btn" id="resetBtn" title="Reset All Data" style="display: none;">
+        <i data-lucide="trash-2"></i> Reset
+    </button>
+    <button class="logout-btn" id="logoutBtn" title="Logout">
+        <i data-lucide="log-out"></i> Logout
+    </button>
+    </div>
+z
+    </header>
+
+
+
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar  With  Lucid Icon-->
+        <aside class="sidebar">
+    <nav>
+        <a href="#" class="nav-link active" data-section="dashboard">
+            <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+        <a href="#" class="nav-link" data-section="notices">
+            <i data-lucide="megaphone"></i> Notices
+        </a>
+        <a href="#" class="nav-link" data-section="assignments">
+            <i data-lucide="file-text"></i> Assignments
+        </a>
+        <a href="#" class="nav-link" data-section="polls">
+            <i data-lucide="bar-chart-2"></i> Polls
+        </a>
+        <a href="#" class="nav-link" data-section="meetings">
+            <i data-lucide="video"></i> Meetings
+        </a>
+        <a href="#" class="nav-link" data-section="events">
+            <i data-lucide="calendar"></i> Events
+        </a>
+        <a href="#" class="nav-link student-cr-only" data-section="chat">
+            <i data-lucide="message-circle"></i> Group Chat
+        </a>
+    </nav>
+        </aside>
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <div class="welcome-msg">
+                    <h3>Welcome, <span id="userName"></span>!</h3>
+                    <p>Role: <span id="userRole" class="role-badge"></span></p>
+                </div>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats cards will be dynamically generated -->
+                </div>
+                
+                <div class="recent-section">
+                    <h3>Recent Notices</h3>
+                    <div id="recentNotices" class="notice-list"></div>
+                </div>
+            </section>
+            
+            <!-- Notices Section -->
+            <section id="notices" class="section">
+                <div class="section-header">
+                    <h2>Notices</h2>
+                    <div class="section-actions" id="noticeActions"></div>
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="today">Today</button>
+                    <button class="filter-btn" data-filter="teacher">Teacher</button>
+                    <button class="filter-btn" data-filter="cr">CR</button>
+                </div>
+                
+                <div id="noticesList" class="notice-list"></div>
+                
+                <!-- Add Notice Modal -->
+                <div id="addNoticeModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Add New Notice</h3>
+                        <form id="addNoticeForm">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="noticeTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="noticeDesc" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="noticeCategory" required>
+                                    <option value="academic">Academic</option>
+                                    <option value="exam">Exam</option>
+                                    <option value="urgent">Urgent</option>
+                                    <option value="general">General</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Notice</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Assignments Section -->
+            <section id="assignments" class="section">
+                <div class="section-header">
+                    <h2>Assignments</h2>
+                    <div class="section-actions" id="assignmentActions"></div>
+                </div>
+                
+                <div id="assignmentsList" class="assignment-list"></div>
+                
+                <!-- Add Assignment Modal -->
+                <div id="addAssignmentModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Add New Assignment</h3>
+                        <form id="addAssignmentForm">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="assignmentTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" id="assignmentSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Deadline</label>
+                                <input type="datetime-local" id="assignmentDeadline" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Instructions</label>
+                                <textarea id="assignmentInstructions" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Assignment</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Polls Section -->
+            <section id="polls" class="section">
+                <div class="section-header">
+                    <h2>Polls</h2>
+                    <div class="section-actions" id="pollActions"></div>
+                </div>
+                
+                <div id="pollsList" class="polls-list"></div>
+                
+                <!-- Add Poll Modal -->
+                <div id="addPollModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Create New Poll</h3>
+                        <form id="addPollForm">
+                            <div class="form-group">
+                                <label>Question</label>
+                                <input type="text" id="pollQuestion" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Options (minimum 2)</label>
+                                <div id="pollOptionsContainer">
+                                    <input type="text" class="poll-option-input" placeholder="Option 1" required>
+                                    <input type="text" class="poll-option-input" placeholder="Option 2" required>
+                                </div>
+                                <button type="button" id="addOptionBtn" class="btn btn-secondary btn-small">+ Add Option</button>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Poll</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Meetings Section -->
+            <section id="meetings" class="section">
+                <div class="section-header">
+                    <h2>Meetings</h2>
+                    <div class="section-actions" id="meetingActions"></div>
+                </div>
+                
+                <div id="meetingsList" class="meetings-list"></div>
+                
+                <!-- Add Meeting Modal -->
+                <div id="addMeetingModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Schedule New Meeting</h3>
+                        <form id="addMeetingForm">
+                            <div class="form-group">
+                                <label>Topic</label>
+                                <input type="text" id="meetingTopic" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="meetingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Time</label>
+                                <input type="time" id="meetingTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Mode</label>
+                                <select id="meetingMode" required>
+                                    <option value="online">Online</option>
+                                    <option value="offline">Offline</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="meetingLinkGroup">
+                                <label>Meeting Link</label>
+                                <input type="url" id="meetingLink" placeholder="https://...">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Schedule Meeting</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Events Section -->
+            <section id="events" class="section">
+                <div class="section-header">
+                    <h2>Events / Fests</h2>
+                    <div class="section-actions" id="eventActions"></div>
+                </div>
+                
+                <div id="eventsList" class="events-list"></div>
+                
+                <!-- Add Event Modal -->
+                <div id="addEventModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Add New Event</h3>
+                        <form id="addEventForm">
+                            <div class="form-group">
+                                <label>Event Name</label>
+                                <input type="text" id="eventName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="eventDesc" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Venue</label>
+                                <input type="text" id="eventVenue" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Event</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+
+
+
+
+            <!-- Lucid Icon For Group Chat Section-->
+                <!-- Group Chat Section (Students & CR Only) -->
+<section id="chat" class="section">
+    <div class="section-header">
+        <h2><i data-lucide="message-circle"></i> Student Group Chat</h2>
+        <div class="online-count" id="onlineCount">
+            <span class="online-indicator">
+                <i data-lucide="circle" class="online-dot"></i>
+            </span>
+            <span id="onlineUsers">You are online</span>
+        </div>
+    </div>
+    
+    <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be displayed here -->
+        </div>
+        
+        <div class="chat-input-container">
+            <form id="chatForm">
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    placeholder="Type a message..." 
+                    autocomplete="off"
+                    required>
+                <button type="submit" class="chat-send-btn">
+                    <i data-lucide="send"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+            </section>   
+        </main>
+    </div>
+    
+
+
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+
+    <script src="dashboard.js"></script>
+    <script src="notices.js"></script>
+    <script src="assignments.js"></script>
+    <script src="polls.js"></script>
+    <script src="meetings.js"></script>
+    <script src="events.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
